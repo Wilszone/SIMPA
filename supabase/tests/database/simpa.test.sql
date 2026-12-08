@@ -1,6 +1,6 @@
 -- Pruebas de base de datos de SIMPA (pgTAP): reglas de negocio y seguridad por rol.
 begin;
-select plan(18);
+select plan(19);
 
 -- Usuarios de prueba (el disparador crea sus perfiles con el rol asignado)
 insert into auth.users (id, email) values
@@ -42,6 +42,7 @@ select is_empty($$ select id from bitacora $$, 'La cuadrilla no ve la bitácora'
 reset role;
 insert into bitacora (usuario, accion, detalle) values ('jefe@simpa.pe', 'prueba', 'registro inicial');
 select throws_ok($$ update bitacora set detalle = 'cambio' $$, 'P0001', 'La bitácora no se puede modificar', 'La bitácora es inmutable');
+select throws_ok($$ update ordenes set estado = 'cerrada', cierre = null where id = 'OT-0141' $$, '23514', null, 'Una orden no se cierra sin evidencia');
 
 select * from finish();
 rollback;

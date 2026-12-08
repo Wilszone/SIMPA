@@ -134,8 +134,9 @@ create table public.ordenes (
   descripcion text not null check (length(trim(descripcion)) > 0),
   reportante jsonb,
   cierre jsonb,
-  check (reportante is null or (reportante->>'consentimiento')::boolean),
-  check (estado <> 'cerrada' or (cierre ? 'foto' and cierre ? 'tipo' and (cierre->>'lps')::numeric >= 0))
+  constraint ordenes_reportante_check check (reportante is null or coalesce((reportante->>'consentimiento')::boolean, false)),
+  -- Una orden solo se cierra con evidencia: foto, tipo de reparación y caudal recuperado (el NULL no pasa la regla).
+  constraint ordenes_cierre_check check (estado <> 'cerrada' or (cierre is not null and cierre ? 'foto' and cierre ? 'tipo' and coalesce((cierre->>'lps')::numeric, -1) >= 0))
 );
 
 -- El plazo de atención es fijo: 48 h desde que se conoce la fuga (HU17).

@@ -1,5 +1,5 @@
-/tmp/supabase/tests/database/simpa.test.sql .. 
-1..18
+supabase/tests/database/simpa.test.sql .. 
+1..19
 ok 1 - El perfil se crea con el rol asignado
 ok 2 - La cuadrilla queda asociada al perfil
 ok 3 - Más de 24 h restantes: verde
@@ -18,7 +18,8 @@ ok 15 - Diámetro fuera de 50–1200 mm se rechaza
 ok 16 - La cuadrilla 1 solo ve OT-0140
 ok 17 - La cuadrilla no ve la bitácora
 ok 18 - La bitácora es inmutable
+ok 19 - Una orden no se cierra sin evidencia
 ok
 All tests successful.
-Files=1, Tests=18,  0 wallclock secs ( 0.02 usr  0.00 sys +  0.02 cusr  0.00 csys =  0.04 CPU)
+Files=1, Tests=19,  0 wallclock secs ( 0.02 usr  0.00 sys +  0.01 cusr  0.00 csys =  0.03 CPU)
 Result: PASS
